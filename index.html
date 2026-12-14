@@ -12,9 +12,16 @@
 <meta property="og:description" content="Product marketing, digital strategy, content, SEO and social media growth.">
 <meta property="og:url" content="https://blessing-m.netlify.app/">
 <style>
-:root{
-  --navy:#123B70;--blue:#3478C8;--ink:#243447;--muted:#5D6B7A;
-  --white:#FFFFFF;--pale:#EAF3FF;--line:#D8E5F3;--soft:#F7FAFE;
+::root {
+  --navy: #102F57;
+  --blue: #3478C8;
+  --ink: #1D2B3A;
+  --muted: #5D6B7A;
+  --white: #FFFFFF;
+  --pale: #EEF5FD;
+  --line: #DCE6F1;
+  --soft: #F8FAFD;
+  --accent: #78AEEB;
 }
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:var(--white);color:var(--ink);line-height:1.7}
@@ -41,7 +48,18 @@ h3{line-height:1.35}
 .button.alt{background:transparent;color:var(--navy)}
 .button.alt:hover,.button.alt:focus{background:var(--pale);color:var(--navy)}
 .about,.projects,.testimonials{background:var(--soft)}
-.profile-picture{width:150px;height:150px;border-radius:50%;object-fit:contain;display:block;margin:0 auto 24px;background:var(--pale);border:4px solid white;box-shadow:0 0 0 2px var(--line)}
+.profile-picture {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  margin: 0 auto 28px;
+  background: var(--pale);
+  border: 4px solid white;
+  box-shadow: 0 4px 18px rgba(18, 59, 112, 0.12);
+}
 .cards,.project-grid,.testimonial-grid,.highlight-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
 .cards{grid-template-columns:repeat(3,1fr)}
 .card,.project-card,.review,.highlight{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 5px 18px rgba(18,59,112,.035)}
@@ -122,10 +140,10 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px;backgrou
   </div>
 </header>
 <main>
-<section class="hero container" id="home"><div class="eyebrow">Digital Marketing · Product Marketing · Content</div>
+<section class="hero container" id="home"><div class="eyebrow">Digital Marketing · Product Marketing · Marketing Strategy</div>
 <h1>Helping brands grow with <span>purpose.</span></h1>
 <p>I help businesses launch products, strengthen their online presence and turn audience engagement into measurable growth through thoughtful strategy, engaging content and consistent digital communication.</p>
-<a class="button" href="#contact">Let's Work Together</a><a class="button alt" href="#projects">Explore My Work</a><a class="button alt" href="Blessing_Adebisi_CV.pdf" download>Download CV</a></section>
+<a class="button" href="#contact">Let's Work Together</a><a class="button alt" href="#projects">Explore My Work</a>
 <section class="about" id="about"><div class="container"><img src="blessing.png" alt="Portrait of Blessing Adebisi" class="profile-picture">
 <div class="eyebrow">Professional Overview</div><h2>Creative Thinking, Backed by Strategy.</h2>
 <div class="overview-copy">
@@ -184,8 +202,6 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px;backgrou
 <div class="contact-item"><strong>Email</strong><a href="mailto:Blessing.hea@gmail.com">Blessing.hea@gmail.com</a></div>
 <div class="contact-item"><strong>WhatsApp</strong><a href="https://wa.me/2347019816085" target="_blank" rel="noopener">+234 701 981 6085</a></div>
 <div class="contact-item"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/blessing-olusola" target="_blank" rel="noopener">linkedin.com/in/blessing-olusola</a></div>
-<div class="contact-item"><strong>Location</strong>Lagos, Nigeria · Available for remote opportunities</div>
-</div><a href="Blessing_Adebisi_CV.pdf" class="button" download>Download My CV</a></div>
 <div class="form-card"><h3>Send an Enquiry</h3><p class="intro">Tell me about your project or opportunity, and I'll get back to you.</p>
 <form name="website-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
 <input type="hidden" name="form-name" value="website-enquiry"><p class="hp"><label>Leave this field empty: <input name="bot-field"></label></p>
