@@ -126,13 +126,16 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px;backgrou
   .brand{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
-netlify-badge {
-display: none !important;
-}
 
-
+.netlify-badge,
+#netlify-badge,
+div[class*="netlify"],
+iframe[src*="netlify"],
 a[href*="netlify"] {
-display: none !important;
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
 }
   
 </style>
@@ -241,5 +244,43 @@ siteMenu.querySelectorAll('a').forEach(link => {
   });
 });
 </script>
+  
+<script>
+(function () {
+    function hideNetlifyBadge() {
+        document.querySelectorAll('a, div, iframe, span').forEach(function (el) {
+            const text = el.textContent || '';
+            const href = el.getAttribute('href') || '';
+            const src = el.getAttribute('src') || '';
+            const cls = el.getAttribute('class') || '';
+            const id = el.id || '';
+
+            if (
+                /powered by netlify/i.test(text) ||
+                /netlify/i.test(href) ||
+                /netlify/i.test(src) ||
+                /netlify/i.test(cls) ||
+                /netlify/i.test(id)
+            ) {
+                el.style.setProperty('display', 'none', 'important');
+            }
+        });
+    }
+
+    hideNetlifyBadge();
+
+    document.addEventListener('DOMContentLoaded', hideNetlifyBadge);
+
+    const observer = new MutationObserver(hideNetlifyBadge);
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'id', 'src', 'href']
+    });
+})();
+</script>
+  
 </body>
 </html>
